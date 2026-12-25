@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: #fff8ea;
+    font-family: 'Outfit', system-ui, sans-serif;
+    background: url("/images/bg.jpg") center / cover fixed no-repeat;
+}
+
+.beam {
+    position: fixed;
+    top: -20vh;
+    width: 16vw;
+    height: 120vh;
+    pointer-events: none;
+    background: linear-gradient(#ffd76a33, transparent);
+    filter: blur(14px);
+    transform-origin: top;
+    animation: sway 7s ease-in-out infinite alternate
+}
+
+@keyframes sway {
+    from {
+        transform: rotate(-24deg)
+    }
+
+    to {
+        transform: rotate(24deg)
+    }
+}
+
+.box {
+    background: #fff9;
+    border: 1px solid #FFE58A;
+    border-radius: 14px;
+    padding: 12px
+}
+
+.btn {
+    background: #0878D1;
+    border: 2px solid #fff8ea;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer
+}
+
+.btn-warning {
+    background: #F5C542;
+    border-color: #ffe3a3;
+    color: #382500
+}
+
+.btn-danger {
+    background: #E84141;
+    border-color: #ffcdd2;
+    color: #fff
+}
+
+.btn:disabled {
+    opacity: .4;
+    cursor: not-allowed
+}
+
+.btn:not(:disabled) {
+    transition: transform .12s ease, filter .12s ease
+}
+
+.btn:not(:disabled):hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px)
+}
+
+.btn:not(:disabled):active {
+    transform: translateY(0) scale(.98)
+}
+
+.gold {
+    background: #F5C542;
+    color: #fff8ea;
+}
+
+input,
+select {
+    background: #123B65;
+    border: 1px solid #FFE58A;
+    border-radius: 8px;
+    padding: 6px 8px;
+    color: inherit;
+    max-width: 100%
+}

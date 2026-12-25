@@ -21,9 +21,13 @@ export function getLucideIcon(icon: string) {
   return ICONS[icon];
 }
 
+export function getImageSrc(path: string) {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+}
+
 export default function EntryIcon({ icon, className = '' }: { icon: string; className?: string }) {
   if (icon.startsWith('/images/')) {
-    return <img src={icon} alt="" className={className} />;
+    return <img src={getImageSrc(icon)} alt="" className={className} />;
   }
   const Icon = getLucideIcon(icon);
   if (Icon) return <Icon className={className} aria-hidden="true" />;

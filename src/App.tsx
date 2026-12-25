@@ -239,8 +239,10 @@ export default function App() {
               <button className="btn w-full" disabled={spinning} onClick={next}>Người tiếp theo</button>
             </aside>
             <section className="min-w-0 text-center">
-              <Wheel segments={segments} rotate={rotate} pointer={pointer} />
-              <button className="btn gold mt-8 px-6 py-3 text-2xl font-bold sm:px-16 sm:text-4xl" disabled={!canSpin} onClick={spin} aria-live="polite">
+              <div className="pb-6">
+                <Wheel segments={segments} rotate={rotate} pointer={pointer} />
+              </div>
+              <button className="btn gold relative z-10 mt-8 px-6 py-3 text-2xl font-bold sm:px-16 sm:text-4xl" disabled={!canSpin} onClick={spin} aria-live="polite">
                 {spinning ? 'ĐANG QUAY...' : !player ? 'THÊM NGƯỜI CHƠI' : turnsLeft <= 0 ? 'HẾT LƯỢT' : 'THỬ VẬN MAY'}
               </button>
             </section>
